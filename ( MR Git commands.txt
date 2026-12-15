@@ -1,5 +1,5 @@
 cd "C:\Users\markr\OneDrive\Projects\choppaz-den"
 git add .
-git commit -m "LW.jpg uploaded for SZ team member"
+git commit -m "Updated GP homepage to link back to YouTube channel"
 git push origin main
 git status
