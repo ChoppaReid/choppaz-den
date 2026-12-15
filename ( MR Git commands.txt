@@ -1,5 +1,5 @@
 cd "C:\Users\markr\OneDrive\Projects\choppaz-den"
 git add .
-git commit -m "Added Loaded Dice B-Side"
+git commit -m "Added Passage to stay 15/12/2026"
 git push origin main
 git status
