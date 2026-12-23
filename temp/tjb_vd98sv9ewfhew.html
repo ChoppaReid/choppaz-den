@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Jan 1st — Birthday Drop</title>
+  <style>
+    :root {
+      --bg-deep: #080511;
+      --bg-mid: #140926;
+      --purple-main: #a855f7;
+      --purple-soft: #d8b4fe;
+      --purple-glow: rgba(168, 85, 247, 0.42);
+      --green-accent: #10b981;
+      --green-soft: #6ee7b7;
+      --green-glow: rgba(16, 185, 129, 0.34);
+      --text-main: #f3f0ff;
+      --text-muted: #b5a8d8;
+      --card-bg: rgba(17, 11, 33, 0.76);
+      --card-border: rgba(168, 85, 247, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 75% 15%, #241046 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 28px 16px;
+      position: relative;
+    }
+
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .aurora {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(95px);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 15s ease-in-out infinite alternate;
+    }
+
+    .aurora.purple {
+      width: 460px;
+      height: 460px;
+      background: #7e22ce;
+      top: -140px;
+      right: -100px;
+    }
+
+    .aurora.green {
+      width: 390px;
+      height: 390px;
+      background: #059669;
+      bottom: -120px;
+      left: -90px;
+      animation-delay: -7s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-30px, 28px) scale(1.12); }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 600px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 36px 26px;
+      box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.7),
+        0 0 44px rgba(168, 85, 247, 0.14);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-soft);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-accent);
+      box-shadow: 0 0 10px var(--green-accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5.5vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--purple-soft) 52%, var(--green-soft) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .playlist {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .track {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(216, 180, 254, 0.16);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .track:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .track-meta {
+      min-width: 0;
+    }
+
+    .track-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-accent);
+      margin-bottom: 4px;
+    }
+
+    .track-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .track-note {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .watch-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #7e22ce 0%, #a855f7 60%, #059669 100%);
+      box-shadow: 0 6px 20px var(--purple-glow), 0 0 14px var(--green-glow);
+      transition: filter 0.2s ease, transform 0.2s ease;
+    }
+
+    .watch-btn:hover,
+    .watch-btn:focus-visible {
+      filter: brightness(1.1);
+      transform: scale(1.03);
+    }
+
+    .watch-btn svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+
+    .note {
+      margin-top: 22px;
+      font-size: 0.8rem;
+      line-height: 1.55;
+      color: #988cc0;
+      text-align: center;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.35), transparent);
+      margin: 22px 0 16px;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #cfc3f6;
+      line-height: 1.5;
+    }
+
+    .footer span {
+      color: var(--green-soft);
+      font-weight: 600;
+    }
+
+    @media (max-width: 520px) {
+      .track {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .watch-btn {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora purple"></div>
+  <div class="aurora green"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <main class="shell">
+    <header class="header">
+      <div class="badge">
+        <span class="dot"></span>
+        Jan 1st &bull; Birthday Cut
+      </div>
+      <h1>Happy Birthday</h1>
+      <p class="subtitle">
+        Three private music videos queued up just for you!
+		Let me know which is best, if you like any?
+      </p>
+    </header>
+
+    <section class="playlist" aria-label="Birthday Music Videos">
+      <article class="track">
+        <div class="track-meta">
+          <div class="track-num">Track 01</div>
+          <div class="track-title">Music Video One</div>
+          <div class="track-note">Version one, the A-side</div>
+        </div>
+        <!-- Replace PASTE_DRIVE_LINK_1 with Google Drive link for Video 1 -->
+        <a class="watch-btn" href="PASTE_DRIVE_LINK_1" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          Watch
+        </a>
+      </article>
+
+      <article class="track">
+        <div class="track-meta">
+          <div class="track-num">Track 02</div>
+          <div class="track-title">Music Video Two</div>
+          <div class="track-note">The B side!</div>
+        </div>
+        <!-- Replace PASTE_DRIVE_LINK_2 with Google Drive link for Video 2 -->
+        <a class="watch-btn" href="PASTE_DRIVE_LINK_2" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          Watch
+        </a>
+      </article>
+
+      <article class="track">
+        <div class="track-meta">
+          <div class="track-num">Track 03</div>
+          <div class="track-title">Music Video Three</div>
+          <div class="track-note">The C side (yeah, a C side)!</div>
+        </div>
+        <!-- Replace PASTE_DRIVE_LINK_3 with Google Drive link for Video 3 -->
+        <a class="watch-btn" href="PASTE_DRIVE_LINK_3" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+          Watch
+        </a>
+      </article>
+    </section>
+
+    <p class="note">
+      Each button opens in Google Drive. Tap <strong>Download</strong> inside Drive if you want to save any of them locally to your Apple gear.
+    </p>
+
+    <div class="divider"></div>
+
+    <footer class="footer">
+      <span>Hope it's a big year ahead, have a great birthday and even better year!</span>
+      <br />Love, Dad
+    </footer>
+  </main>
+
+  <script>
+    // Rising violet & emerald embers + soft snow specks (no yellow)
+    const canvas = document.getElementById("bg-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let width, height, particles;
+    const COLORS = [
+      "rgba(243, 240, 255, 0.72)",
+      "rgba(216, 180, 254, 0.75)",
+      "rgba(168, 85, 247, 0.65)",
+      "rgba(52, 211, 153, 0.65)"
+    ];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      const count = Math.min(Math.floor(window.innerWidth / 12), 95);
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.5 + 0.8,
+        speedY: -(Math.random() * 0.75 + 0.25),
+        speedX: (Math.random() - 0.5) * 0.4,
+        phase: Math.random() * Math.PI * 2,
+        phaseSpeed: Math.random() * 0.016 + 0.006,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)]
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.phase += p.phaseSpeed;
+        p.x += p.speedX + Math.sin(p.phase) * 0.25;
+        p.y += p.speedY;
+
+        if (p.y < -8) {
+          p.y = height + 8;
+          p.x = Math.random() * width;
+        }
+        if (p.x > width + 8) p.x = -8;
+        if (p.x < -8) p.x = width + 8;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", () => {
+      resize();
+      initParticles();
+    });
+
+    resize();
+    initParticles();
+    animate();
+  </script>
+</body>
+</html>

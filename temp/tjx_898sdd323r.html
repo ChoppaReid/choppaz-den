@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Christmas 2026 — Special Screening</title>
+  <style>
+    :root {
+      --bg-deep: #090612;
+      --bg-mid: #130b24;
+      --purple-main: #a855f7;
+      --purple-glow: rgba(168, 85, 247, 0.45);
+      --green-accent: #10b981;
+      --green-glow: rgba(16, 185, 129, 0.35);
+      --text-main: #f3f0ff;
+      --text-muted: #b4a9d4;
+      --card-bg: rgba(18, 12, 34, 0.72);
+      --card-border: rgba(168, 85, 247, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #1e1038 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 24px 16px;
+      position: relative;
+    }
+
+    /* Animated snow & particle canvas */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Ambient purple & green aurora blobs (no yellow) */
+    .aurora {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.28;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+
+    .aurora.purple {
+      width: 420px;
+      height: 420px;
+      background: #7e22ce;
+      top: -120px;
+      left: -80px;
+    }
+
+    .aurora.green {
+      width: 360px;
+      height: 360px;
+      background: #059669;
+      bottom: -100px;
+      right: -80px;
+      animation-delay: -6s;
+    }
+
+    @keyframes drift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, 25px) scale(1.1); }
+    }
+
+    /* Main Card */
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 520px;
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.65),
+        0 0 40px rgba(168, 85, 247, 0.12);
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--green-accent);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green-accent);
+      box-shadow: 0 0 10px var(--green-accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      background: linear-gradient(135deg, #ffffff 0%, #d8b4fe 55%, #6ee7b7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 26px;
+    }
+
+    /* Subtle "stream meta" pill row */
+    .meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .pill {
+      font-size: 0.74rem;
+      color: #d8cfff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    /* Watch Button */
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 16px 24px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: linear-gradient(135deg, #7e22ce 0%, #a855f7 55%, #059669 100%);
+      box-shadow:
+        0 8px 28px var(--purple-glow),
+        0 0 18px var(--green-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .cta-btn:hover,
+    .cta-btn:focus-visible {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+      box-shadow:
+        0 12px 34px rgba(168, 85, 247, 0.6),
+        0 0 24px rgba(16, 185, 129, 0.45);
+    }
+
+    .cta-btn:active {
+      transform: translateY(0);
+    }
+
+    .cta-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #9489b5;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.35), transparent);
+      margin: 24px 0 18px;
+    }
+
+    .footer-signoff {
+      font-size: 0.86rem;
+      color: #cbbef5;
+      line-height: 1.5;
+    }
+
+    .footer-signoff span {
+      color: var(--green-accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="aurora purple"></div>
+  <div class="aurora green"></div>
+  <canvas id="snow-canvas"></canvas>
+
+  <main class="card">
+    <div class="badge">
+      <span class="live-dot"></span>
+      Merry Christmas &bull; Private Drop
+    </div>
+
+    <h1>Christmas 2026<br />Special Screening</h1>
+
+    <p class="subtitle">
+      No spoilers, no algorithms, no ads, just a private video drop made for you.
+      Queue up the headphones and hit play whenever you're ready.
+    </p>
+
+    <div class="meta-bar">
+      <span class="pill">Ep. 01: Xmas Special</span>
+      <span class="pill">Late-Night Vibe</span>
+      <span class="pill">Post-Credits Included?</span>
+    </div>
+
+    <!-- Replace PASTE_GOOGLE_DRIVE_LINK_HERE with your actual Google Drive video share URL -->
+    <a
+      class="cta-btn"
+      href="PASTE_GOOGLE_DRIVE_LINK_HERE"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5v14l11-7z" />
+      </svg>
+      Watch the Christmas Video
+    </a>
+
+    <p class="note">
+      Tip: Opens directly in Google Drive. You can stream it right away on your iPhone/iPad/Mac or tap <strong>Download</strong> to keep a permanent copy.
+    </p>
+
+    <div class="divider"></div>
+
+    <p class="footer-signoff">
+      Love you 💝, Have an awesome Christmas.
+      <br />Love, Dad
+    </p>
+  </main>
+
+  <script>
+    // Subtle animated snowfall with purple & emerald highlights (no yellow)
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+
+    let width, height, particles;
+    const COLORS = [
+      "rgba(243, 240, 255, 0.78)", // crisp snow white
+      "rgba(216, 180, 254, 0.75)", // soft violet
+      "rgba(168, 85, 247, 0.65)",  // electric purple
+      "rgba(52, 211, 153, 0.65)"   // emerald green
+    ];
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      const count = Math.min(Math.floor(window.innerWidth / 12), 95);
+      particles = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        r: Math.random() * 2.4 + 0.8,
+        speedY: Math.random() * 0.85 + 0.3,
+        speedX: (Math.random() - 0.5) * 0.45,
+        sway: Math.random() * Math.PI * 2,
+        swaySpeed: Math.random() * 0.015 + 0.006,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)]
+      }));
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (const p of particles) {
+        p.sway += p.swaySpeed;
+        p.x += p.speedX + Math.sin(p.sway) * 0.25;
+        p.y += p.speedY;
+
+        if (p.y > height + 6) {
+          p.y = -6;
+          p.x = Math.random() * width;
+        }
+        if (p.x > width + 6) p.x = -6;
+        if (p.x < -6) p.x = width + 6;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+      }
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", () => {
+      resize();
+      initParticles();
+    });
+
+    resize();
+    initParticles();
+    animate();
+  </script>
+</body>
+</html>
