@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>SQUAD INTEL // Media Drop</title>
+  <style>
+    :root {
+      --bg-base: #0a0c0a;
+      --bg-panel: #121612;
+      --bg-card: rgba(18, 22, 18, 0.88);
+      --border-dim: rgba(132, 169, 98, 0.22);
+      --border-active: rgba(217, 119, 6, 0.65);
+      --od-green: #84a962;
+      --od-bright: #a3d977;
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --text-main: #e5e9e2;
+      --text-muted: #8b9685;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(132, 169, 98, 0.12) 0%, transparent 55%),
+        linear-gradient(rgba(132, 169, 98, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(132, 169, 98, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 28px 18px 60px;
+      position: relative;
+    }
+
+    /* Subtle tactical scanline + radar canvas */
+    #hud-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.18) 3px
+      );
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Top HUD Header */
+    .hud-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      border: 1px solid var(--border-dim);
+      border-left: 4px solid var(--amber);
+      background: rgba(12, 15, 12, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--od-bright);
+      box-shadow: 0 0 8px var(--od-bright);
+      animation: blink 1.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f3f6f0;
+    }
+
+    .subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .hud-stats {
+      display: flex;
+      gap: 18px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hud-stats strong {
+      display: block;
+      color: var(--od-bright);
+      font-size: 0.96rem;
+      margin-top: 2px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-dim);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--od-green);
+      color: var(--text-main);
+    }
+
+    .filter-btn.active {
+      background: var(--amber-dim);
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+
+    /* Gallery Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .intel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .intel-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 10px;
+      height: 10px;
+      border-top: 2px solid var(--amber);
+      border-left: 2px solid var(--amber);
+      opacity: 0;
+      transition: opacity 0.18s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .intel-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-active);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .intel-card:hover::before {
+      opacity: 1;
+    }
+
+    .thumb-wrap {
+      display: block;
+      aspect-ratio: 16 / 10;
+      background: #0d110d;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border-dim);
+      position: relative;
+    }
+
+    .thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease, filter 0.25s ease;
+    }
+
+    .intel-card:hover .thumb-wrap img {
+      transform: scale(1.04);
+      filter: contrast(1.06);
+    }
+
+    .tag {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 7px;
+      background: rgba(10, 12, 10, 0.85);
+      border: 1px solid var(--od-green);
+      color: var(--od-bright);
+    }
+
+    .card-body {
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #f3f6f0;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .card-link {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      padding: 7px 10px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .card-link:hover {
+      background: var(--amber);
+      color: #0a0c0a;
+    }
+
+    /* Footer */
+    .hud-footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="hud-canvas"></canvas>
+  <div class="scanlines"></div>
+
+  <div class="container">
+    <header class="hud-header">
+      <div>
+        <div class="eyebrow">
+          <span class="status-dot"></span>
+          Tactical Drop // Bookmarkable Intel Board
+        </div>
+        <h1>Squad Media Drop</h1>
+        <p class="subtitle">
+          Shared screenshots, links, memes, and clips. Bookmark this link&mdash;new stuff gets added straight here.
+        </p>
+      </div>
+      <div class="hud-stats">
+        <div>Status <strong>ACTIVE</strong></div>
+        <div>Items <strong id="item-count">0</strong></div>
+        <div>Updated <strong>2026-12</strong></div>
+      </div>
+    </header>
+
+    <!-- Category filters -->
+    <nav class="filter-bar" aria-label="Filter media">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="screenshots">Screenshots</button>
+      <button class="filter-btn" data-filter="links">links</button>
+      <button class="filter-btn" data-filter="memes">Memes</button>
+    </nav>
+
+    <!--
+      HOW TO ADD A NEW IMAGE:
+      Copy any <article class="intel-card"> block below and paste it at the top of the grid.
+      - data-category: "screenshots", "links", or "memes"
+      - href & src: Replace with your direct image URL (or Google Drive / hosted link)
+    -->
+    <main class="grid" id="gallery-grid">
+      <article class="intel-card" data-category="screenshots">
+        <a class="thumb-wrap" href="SZLevels.jpg" target="_blank" rel="noopener noreferrer">
+          <img src="SZLevels.jpg" alt="Drop 01" loading="lazy" />
+          <span class="tag">Screenshot</span>
+        </a>
+        <div class="card-body">
+          <div class="card-title">Levels Scorecard</div>
+          <div class="card-meta">Scores needed to hit each new level</div>
+          <a class="card-link" href="SZLevels.jpg" target="_blank" rel="noopener noreferrer">
+            Open Full Res <span>[&rarr;]</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="intel-card" data-category="links">
+        <a class="thumb-wrap" href="https://www.youtube.com/channel/UCOwcIU79l5KD9XSezquOUFg/" target="_blank" rel="noopener noreferrer">
+          <img src="https://yt3.ggpht.com/EXi7Z9LU5U_5zOEREttlJv9gJJT29ZEqOEkWH0OteIGvjhSj27_mnry1tuwRt0g6Jfl9j-ANlw=s176-c-k-c0x00ffffff-no-rj" alt="Drop 02" loading="lazy" />
+          <span class="tag">Loadout</span>
+        </a>
+        <div class="card-body">
+          <div class="card-title">Grand Paradox on YouTube</div>
+          <div class="card-meta">Dark and Alternative Music Vids.</div>
+          <a class="card-link" href="https://www.youtube.com/channel/UCOwcIU79l5KD9XSezquOUFg/" target="_blank" rel="noopener noreferrer">
+            Open Full Res <span>[&rarr;]</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="intel-card" data-category="memes">
+        <a class="thumb-wrap" href="ci2.png" target="_blank" rel="noopener noreferrer">
+          <img src="ci2.png" alt="Drop 03" loading="lazy" />
+          <span class="tag">Meme</span>
+        </a>
+        <div class="card-body">
+          <div class="card-title">Random Crap</div>
+          <div class="card-meta">Misc squad nonsense and lobby banter.</div>
+          <a class="card-link" href="ci2.png" target="_blank" rel="noopener noreferrer">
+            Open Full Res <span>[&rarr;]</span>
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="hud-footer">
+      <span>Access: Unlisted // No Search Indexing</span>
+      <span>Bookmark URL &bull; No Re-Share Needed</span>
+    </footer>
+  </div>
+
+  <script>
+    // Update item counter automatically
+    const cards = Array.from(document.querySelectorAll(".intel-card"));
+    const countEl = document.getElementById("item-count");
+    countEl.textContent = String(cards.length).padStart(2, "0");
+
+    // Category filter buttons
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+        let visible = 0;
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("hidden", !match);
+          if (match) visible++;
+        });
+        countEl.textContent = String(visible).padStart(2, "0");
+      });
+    });
+
+    // Subtle tactical dust / radar ping background animation
+    const canvas = document.getElementById("hud-canvas");
+    const ctx = canvas.getContext("2d");
+    let w, h, specks, angle = 0;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      specks = Array.from({ length: Math.min(Math.floor(w / 22), 55) }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -Math.random() * 0.35 - 0.08,
+        a: Math.random() * 0.45 + 0.15
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+
+      // Faint rotating radar sweep in top-right corner
+      const rx = w - 160;
+      const ry = 160;
+      const rad = 220;
+      angle += 0.004;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(132, 169, 98, 0.12)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(rx, ry, rad * 0.6, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.arc(rx, ry, rad, angle, angle + 0.38);
+      ctx.closePath();
+      const grad = ctx.createRadialGradient(rx, ry, 0, rx, ry, rad);
+      grad.addColorStop(0, "rgba(132, 169, 98, 0.02)");
+      grad.addColorStop(1, "rgba(132, 169, 98, 0.16)");
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+
+      // Drifting ambient dust/embers
+      for (const s of specks) {
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+        if (s.x < -4) s.x = w + 4;
+        if (s.x > w + 4) s.x = -4;
+
+        ctx.fillStyle = `rgba(163, 217, 119, ${s.a})`;
+        ctx.fillRect(s.x, s.y, s.r, s.r);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 cd "D:\Cloud\OneDrive\Projects\choppaz-den"
 git add .
-git commit -m "Updated spare html frames"
+git commit -m "Updated sz stuff"
 git push origin main
 git status
