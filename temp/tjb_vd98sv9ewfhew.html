@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Jan 1st — Birthday Drop</title>
   <style>
@@ -17,8 +17,8 @@
       --green-glow: rgba(16, 185, 129, 0.34);
       --text-main: #f3f0ff;
       --text-muted: #b5a8d8;
-      --card-bg: rgba(17, 11, 33, 0.76);
-      --card-border: rgba(168, 85, 247, 0.28);
+      --card-bg: rgba(17, 11, 33, 0.72);
+      --card-border: rgba(168, 85, 247, 0.32);
     }
 
     * {
@@ -27,22 +27,30 @@
       padding: 0;
     }
 
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
       background: radial-gradient(circle at 75% 15%, #241046 0%, var(--bg-mid) 45%, var(--bg-deep) 100%);
       color: var(--text-main);
-      min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow-x: hidden;
       padding: 28px 16px;
       position: relative;
+      -webkit-font-smoothing: antialiased;
     }
 
     #bg-canvas {
       position: fixed;
-      inset: 0;
+      top: 0;
+      left: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
@@ -53,10 +61,12 @@
       position: fixed;
       border-radius: 50%;
       filter: blur(95px);
+      -webkit-filter: blur(95px);
       opacity: 0.28;
       pointer-events: none;
       z-index: 0;
       animation: drift 15s ease-in-out infinite alternate;
+      will-change: transform;
     }
 
     .aurora.purple {
@@ -79,6 +89,65 @@
     @keyframes drift {
       0% { transform: translate(0, 0) scale(1); }
       100% { transform: translate(-30px, 28px) scale(1.12); }
+    }
+
+    .banner-wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 600px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .banner-top {
+      margin-bottom: 16px;
+    }
+
+    .banner-bottom {
+      margin-top: 16px;
+    }
+
+    .elegant-banner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: rgba(17, 11, 33, 0.68);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(216, 180, 254, 0.34);
+      box-shadow:
+        0 10px 30px rgba(0, 0, 0, 0.45),
+        0 0 24px rgba(168, 85, 247, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: center;
+    }
+
+    .elegant-banner .flourish {
+      width: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--green-soft));
+    }
+
+    .elegant-banner .flourish.right {
+      background: linear-gradient(90deg, var(--green-soft), transparent);
+    }
+
+    .elegant-banner .banner-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: clamp(1rem, 3.2vw, 1.25rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #ffffff 0%, var(--purple-soft) 50%, var(--green-soft) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      white-space: nowrap;
     }
 
     .shell {
@@ -215,6 +284,7 @@
       background: linear-gradient(135deg, #7e22ce 0%, #a855f7 60%, #059669 100%);
       box-shadow: 0 6px 20px var(--purple-glow), 0 0 14px var(--green-glow);
       transition: filter 0.2s ease, transform 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .watch-btn:hover,
@@ -263,6 +333,13 @@
       .watch-btn {
         justify-content: center;
       }
+      .elegant-banner {
+        padding: 8px 18px;
+        gap: 10px;
+      }
+      .elegant-banner .flourish {
+        width: 16px;
+      }
     }
   </style>
 </head>
@@ -270,6 +347,14 @@
   <div class="aurora purple"></div>
   <div class="aurora green"></div>
   <canvas id="bg-canvas"></canvas>
+
+  <div class="banner-wrap banner-top" aria-hidden="true">
+    <div class="elegant-banner">
+      <span class="flourish"></span>
+      <span class="banner-text">Happy Birthday</span>
+      <span class="flourish right"></span>
+    </div>
+  </div>
 
   <main class="shell">
     <header class="header">
@@ -280,7 +365,7 @@
       <h1>Happy Birthday</h1>
       <p class="subtitle">
         Three private music videos queued up just for you!
-		Let me know which is best, if you like any?
+        Let me know which is best, if you like any?
       </p>
     </header>
 
@@ -337,68 +422,206 @@
     </footer>
   </main>
 
+  <div class="banner-wrap banner-bottom" aria-hidden="true">
+    <div class="elegant-banner">
+      <span class="flourish"></span>
+      <span class="banner-text">Happy new year's</span>
+      <span class="flourish right"></span>
+    </div>
+  </div>
+
   <script>
-    // Rising violet & emerald embers + soft snow specks (no yellow)
-    const canvas = document.getElementById("bg-canvas");
-    const ctx = canvas.getContext("2d");
+    (function () {
+      const canvas = document.getElementById("bg-canvas");
+      const ctx = canvas.getContext("2d");
 
-    let width, height, particles;
-    const COLORS = [
-      "rgba(243, 240, 255, 0.72)",
-      "rgba(216, 180, 254, 0.75)",
-      "rgba(168, 85, 247, 0.65)",
-      "rgba(52, 211, 153, 0.65)"
-    ];
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let embers = [];
+      let rockets = [];
+      let sparks = [];
+      let lastTime = 0;
+      let launchTimer = 0;
 
-    function resize() {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
-    }
+      // Violet, emerald & crisp white palette (no yellow)
+      const EMBER_COLORS = [
+        "rgba(243, 240, 255, 0.72)",
+        "rgba(216, 180, 254, 0.75)",
+        "rgba(168, 85, 247, 0.65)",
+        "rgba(52, 211, 153, 0.65)"
+      ];
 
-    function initParticles() {
-      const count = Math.min(Math.floor(window.innerWidth / 12), 95);
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.5 + 0.8,
-        speedY: -(Math.random() * 0.75 + 0.25),
-        speedX: (Math.random() - 0.5) * 0.4,
-        phase: Math.random() * Math.PI * 2,
-        phaseSpeed: Math.random() * 0.016 + 0.006,
-        color: COLORS[Math.floor(Math.random() * COLORS.length)]
-      }));
-    }
+      const FIREWORK_PALETTES = [
+        ["#d8b4fe", "#a855f7", "#f3f0ff"],
+        ["#6ee7b7", "#10b981", "#ecfdf5"],
+        ["#c084fc", "#34d399", "#ffffff"],
+        ["#f5d0fe", "#a855f7", "#6ee7b7"]
+      ];
 
-    function animate() {
-      ctx.clearRect(0, 0, width, height);
-      for (const p of particles) {
-        p.phase += p.phaseSpeed;
-        p.x += p.speedX + Math.sin(p.phase) * 0.25;
-        p.y += p.speedY;
-
-        if (p.y < -8) {
-          p.y = height + 8;
-          p.x = Math.random() * width;
-        }
-        if (p.x > width + 8) p.x = -8;
-        if (p.x < -8) p.x = width + 8;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.color;
-        ctx.fill();
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
-      requestAnimationFrame(animate);
-    }
 
-    window.addEventListener("resize", () => {
+      function initEmbers() {
+        const count = Math.min(Math.floor(width / 16), 65);
+        embers = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.1 + 0.7,
+          speedY: -(Math.random() * 0.6 + 0.2),
+          speedX: (Math.random() - 0.5) * 0.35,
+          phase: Math.random() * Math.PI * 2,
+          phaseSpeed: Math.random() * 0.015 + 0.005,
+          color: EMBER_COLORS[Math.floor(Math.random() * EMBER_COLORS.length)]
+        }));
+      }
+
+      function launchRocket() {
+        const palette = FIREWORK_PALETTES[Math.floor(Math.random() * FIREWORK_PALETTES.length)];
+        const startX = width * (0.12 + Math.random() * 0.76);
+        const targetY = height * (0.12 + Math.random() * 0.38);
+        const speed = 5.5 + Math.random() * 2.5;
+        rockets.push({
+          x: startX,
+          y: height + 10,
+          vx: (Math.random() - 0.5) * 1.4,
+          vy: -speed,
+          targetY: targetY,
+          color: palette[0],
+          palette: palette,
+          trail: []
+        });
+      }
+
+      function explode(x, y, palette) {
+        const count = width < 520 ? 34 : 52;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.2;
+          const speed = 1.6 + Math.random() * 3.8;
+          sparks.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.014,
+            size: 1.5 + Math.random() * 1.8,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      function animate(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const dt = Math.min((timestamp - lastTime) / 16.67, 2);
+        lastTime = timestamp;
+
+        ctx.clearRect(0, 0, width, height);
+
+        // Background floating embers
+        for (let i = 0; i < embers.length; i++) {
+          const p = embers[i];
+          p.phase += p.phaseSpeed * dt;
+          p.x += (p.speedX + Math.sin(p.phase) * 0.22) * dt;
+          p.y += p.speedY * dt;
+
+          if (p.y < -8) {
+            p.y = height + 8;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 8) p.x = -8;
+          if (p.x < -8) p.x = width + 8;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        }
+
+        // Periodic firework launches
+        launchTimer += dt;
+        if (launchTimer > 42 && rockets.length < 4) {
+          launchRocket();
+          if (Math.random() > 0.65) launchRocket();
+          launchTimer = 0;
+        }
+
+        // Update & draw rockets
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 8) r.trail.shift();
+
+          r.x += r.vx * dt;
+          r.y += r.vy * dt;
+
+          // Trail
+          for (let t = 0; t < r.trail.length; t++) {
+            const pt = r.trail[t];
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 1.5, 0, Math.PI * 2);
+            ctx.globalAlpha = (t + 1) / r.trail.length * 0.55;
+            ctx.fillStyle = r.color;
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+
+          // Rocket head
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.2, 0, Math.PI * 2);
+          ctx.fillStyle = "#ffffff";
+          ctx.fill();
+
+          if (r.y <= r.targetY) {
+            explode(r.x, r.y, r.palette);
+            rockets.splice(i, 1);
+          }
+        }
+
+        // Update & draw firework sparks
+        for (let i = sparks.length - 1; i >= 0; i--) {
+          const s = sparks[i];
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vy += 0.045 * dt; // subtle gravity
+          s.vx *= Math.pow(0.982, dt);
+          s.vy *= Math.pow(0.982, dt);
+          s.alpha -= s.decay * dt;
+
+          if (s.alpha <= 0) {
+            sparks.splice(i, 1);
+            continue;
+          }
+
+          ctx.globalAlpha = s.alpha;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+          ctx.fillStyle = s.color;
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener("resize", () => {
+        resize();
+        initEmbers();
+      });
+
       resize();
-      initParticles();
-    });
-
-    resize();
-    initParticles();
-    animate();
+      initEmbers();
+      launchRocket();
+      requestAnimationFrame(animate);
+    })();
   </script>
 </body>
 </html>

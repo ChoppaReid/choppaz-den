@@ -1,5 +1,5 @@
 cd "D:\Cloud\OneDrive\Projects\choppaz-den"
 git add .
-git commit -m "GCal Extractor Pro published on GWM"
+git commit -m "Just personal updates"
 git push origin main
 git status
