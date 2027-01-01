@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Known Striker Zone HACKS</title>
+  <style>
+    :root {
+      --bg-base: #0a0c0a;
+      --bg-panel: #121612;
+      --bg-card: rgba(18, 22, 18, 0.88);
+      --border-dim: rgba(132, 169, 98, 0.22);
+      --border-active: rgba(217, 119, 6, 0.65);
+      --od-green: #84a962;
+      --od-bright: #a3d977;
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --text-main: #e5e9e2;
+      --text-muted: #8b9685;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(132, 169, 98, 0.12) 0%, transparent 55%),
+        linear-gradient(rgba(132, 169, 98, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(132, 169, 98, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 36px 36px, 36px 36px;
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding: 28px 18px 60px;
+      position: relative;
+      line-height: 1.65;
+    }
+
+    /* Subtle tactical scanline + radar canvas */
+    #hud-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+    }
+
+    .scanlines {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.18) 3px
+      );
+    }
+
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* Top HUD Header */
+    .hud-header {
+      border: 1px solid var(--border-dim);
+      border-left: 4px solid var(--amber);
+      background: rgba(12, 15, 12, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 20px 24px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--od-bright);
+      box-shadow: 0 0 8px var(--od-bright);
+      animation: blink 1.8s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    h1 {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #f3f6f0;
+    }
+
+    .subtitle {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 14px;
+      text-decoration: none;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      padding: 6px 12px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .back-link:hover {
+      background: var(--amber);
+      color: #0a0c0a;
+    }
+
+    /* Main Content Panel */
+    .intel-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .entry {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dim);
+      border-left: 3px solid var(--od-green);
+      padding: 18px 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .entry h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--od-bright);
+      margin-bottom: 8px;
+    }
+
+    .entry p {
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+
+    /* Footer */
+    .hud-footer {
+      margin-top: 32px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-dim);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="hud-canvas"></canvas>
+  <div class="scanlines"></div>
+
+  <div class="container">
+    <header class="hud-header">
+      <div class="eyebrow">
+        <span class="status-dot"></span>
+        Striker Zone // Reference Brief
+      </div>
+      <h1>Known Striker Zone HACKS</h1>
+      <p class="subtitle">
+        Quick reference on reported cheats, emulators, controllers, and lag behavior so we stop answering the same questions.
+      </p>
+      <a class="back-link" href="sz_v3r9vnrn93rvn.html">&larr; Back to Squad Media Drop</a>
+    </header>
+
+    <!--
+      HOW TO ADD A NEW ENTRY:
+      Copy any <section class="entry"> ... </section> block below, paste it inside <main>,
+      and edit the <h2> title and <p> text.
+    -->
+    <main class="intel-panel">
+      <section class="entry">
+        <h2>Emulators</h2>
+        <p>
+          Allow a player (usually on a PC) to pretend to be on a mobile device. This allows the player to use the game "auto fire" option which is normally only available to Mobile phone gamers or gamers using tablets (because controlling movement on those devices is harder than on pc/mac etc). Using it on a pc is a good indication the player is actually hopeless and just needs to cheat to compete.
+        </p>
+      </section>
+
+      <section class="entry">
+        <h2>Scripts</h2>
+        <p>
+          Only ever found 1 online script in LUA language for Striker Zone. It had modules in it named things like "magic bullet" which reportedly went through walls etc, and other sections that seemed to offer advanced play (like faster soldier, best camo etc) but I could never get it to work to prove it was legitimate.
+        </p>
+      </section>
+
+      <section class="entry">
+        <h2>Using XBox/PS Controllers</h2>
+        <p>
+          If you can get one of these to work properly on a PC or MAC it definitely improves your movement, but I could never get mine to work properly (movement was always too "jerky").
+        </p>
+      </section>
+
+      <section class="entry">
+        <h2>Players Causing JERKY Movement</h2>
+        <p>
+          I used to think this was emulator users, but it also appears to be caused by regional connectivity (EG: people in a region which has very low internet connection). Jerky movement and freezing ARE NOT a reliable way to call out cheats because of this.
+        </p>
+      </section>
+    </main>
+
+    <footer class="hud-footer">
+      <span>Access: Unlisted // No Search Indexing</span>
+      <span>Standalone Reference Page</span>
+    </footer>
+  </div>
+
+  <script>
+    // Subtle tactical dust / radar ping background animation
+    const canvas = document.getElementById("hud-canvas");
+    const ctx = canvas.getContext("2d");
+    let w, h, specks, angle = 0;
+
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+      specks = Array.from({ length: Math.min(Math.floor(w / 22), 55) }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - 0.5) * 0.28,
+        vy: -Math.random() * 0.35 - 0.08,
+        a: Math.random() * 0.45 + 0.15
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, w, h);
+
+      // Faint rotating radar sweep in top-right corner
+      const rx = w - 160;
+      const ry = 160;
+      const rad = 220;
+      angle += 0.004;
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(rx, ry, rad, 0, Math.PI * 2);
+      ctx.strokeStyle = "rgba(132, 169, 98, 0.12)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(rx, ry, rad * 0.6, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(rx, ry);
+      ctx.arc(rx, ry, rad, angle, angle + 0.38);
+      ctx.closePath();
+      const grad = ctx.createRadialGradient(rx, ry, 0, rx, ry, rad);
+      grad.addColorStop(0, "rgba(132, 169, 98, 0.02)");
+      grad.addColorStop(1, "rgba(132, 169, 98, 0.16)");
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.restore();
+
+      // Drifting ambient dust/embers
+      for (const s of specks) {
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.y < -4) { s.y = h + 4; s.x = Math.random() * w; }
+        if (s.x < -4) { s.x = w + 4; }
+        if (s.x > w + 4) { s.x = -4; }
+
+        ctx.fillStyle = `rgba(163, 217, 119, ${s.a})`;
+        ctx.fillRect(s.x, s.y, s.r, s.r);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    window.addEventListener("resize", resize);
+    resize();
+    draw();
+  </script>
+</body>
+</html>

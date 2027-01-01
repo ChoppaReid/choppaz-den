@@ -1,5 +1,5 @@
 cd "D:\Cloud\OneDrive\Projects\choppaz-den"
 git add .
-git commit -m "Just personal updates"
+git commit -m "SZ updates - known hacks page"
 git push origin main
 git status
